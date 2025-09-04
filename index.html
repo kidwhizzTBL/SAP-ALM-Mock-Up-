@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP Cloud ALM - Application Lifecycle Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="sap-logo">
+                <svg width="48" height="24" viewBox="0 0 48 24" fill="none">
+                    <rect width="48" height="24" rx="4" fill="#0070E0"/>
+                    <text x="24" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">SAP</text>
+                </svg>
+            </div>
+            <h1 class="app-title">Cloud ALM</h1>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <input type="text" class="global-search form-control" placeholder="Search projects, requirements, tasks..." aria-label="Global search">
+                <button class="search-btn" aria-label="Search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle btn btn--outline" aria-label="Toggle high contrast theme">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <div class="notification-bell">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notification-badge">3</span>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar">SJ</div>
+                <div class="user-info">
+                    <span class="user-name">Sarah Johnson</span>
+                    <span class="user-role">Project Manager</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <button class="nav-item active" data-phase="dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Dashboard
+        </button>
+        <button class="nav-item" data-phase="pre-project">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                <polyline points="14,2 14,8 20,8"></polyline>
+            </svg>
+            Pre-Project
+        </button>
+        <button class="nav-item" data-phase="implementation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            Implementation
+        </button>
+        <button class="nav-item" data-phase="operations">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            Operations
+        </button>
+        <button class="nav-item" data-phase="help">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            Help & Learning
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="phase-view active">
+            <div class="dashboard-header">
+                <h2>Project Dashboard</h2>
+                <div class="role-selector">
+                    <label for="userRole">View as:</label>
+                    <select id="userRole" class="form-control">
+                        <option value="governance">Project Manager (Governance)</option>
+                        <option value="technical">Developer (Technical)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Project Overview Cards -->
+            <section class="project-overview">
+                <div class="card overview-card">
+                    <div class="card__body">
+                        <div class="project-info">
+                            <h3>S/4HANA Cloud Implementation</h3>
+                            <p>Enterprise-wide S/4HANA implementation for manufacturing company</p>
+                            <div class="project-meta">
+                                <span class="status status--success">Realize Phase</span>
+                                <span class="progress-text">65% Complete</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="card kpi-card success">
+                    <div class="card__body">
+                        <div class="kpi-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>System Health</h4>
+                            <span class="kpi-value">99.8%</span>
+                            <span class="kpi-label">Availability</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card kpi-card info">
+                    <div class="card__body">
+                        <div class="kpi-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 11H5a2 2 0 0 0-2 2v3c0 1.1.9 2 2 2h4l-2 3h4l2-3h4a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2h-4V9a2 2 0 0 0-2-2H9v4z"></path>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>Requirements</h4>
+                            <span class="kpi-value">28/35</span>
+                            <span class="kpi-label">Approved</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card kpi-card warning">
+                    <div class="card__body">
+                        <div class="kpi-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 9v4l2 2"></path>
+                                <circle cx="12" cy="12" r="10"></circle>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>Testing</h4>
+                            <span class="kpi-value">156/200</span>
+                            <span class="kpi-label">Test Cases Passed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card kpi-card error">
+                    <div class="card__body">
+                        <div class="kpi-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>Open Issues</h4>
+                            <span class="kpi-value">3</span>
+                            <span class="kpi-label">Active Alerts</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="action-tiles">
+                    <button class="action-tile" onclick="navigateToPhase('implementation', 'requirements')">
+                        <div class="action-icon">📋</div>
+                        <span>Manage Requirements</span>
+                    </button>
+                    <button class="action-tile" onclick="navigateToPhase('implementation', 'kanban')">
+                        <div class="action-icon">📊</div>
+                        <span>View Task Board</span>
+                    </button>
+                    <button class="action-tile" onclick="navigateToPhase('operations', 'health')">
+                        <div class="action-icon">💻</div>
+                        <span>System Health</span>
+                    </button>
+                    <button class="action-tile" onclick="openAIAssistant()">
+                        <div class="action-icon">🤖</div>
+                        <span>AI Assistant</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Pre-Project View -->
+        <div id="pre-project-view" class="phase-view">
+            <div class="phase-header">
+                <h2>Pre-Project Planning</h2>
+                <p>Project setup, scoping, and team onboarding</p>
+            </div>
+
+            <div class="wizard-container">
+                <div class="wizard-steps">
+                    <div class="step completed" data-step="1">
+                        <div class="step-number">1</div>
+                        <span>Project Details</span>
+                    </div>
+                    <div class="step completed" data-step="2">
+                        <div class="step-number">2</div>
+                        <span>Scope Definition</span>
+                    </div>
+                    <div class="step active" data-step="3">
+                        <div class="step-number">3</div>
+                        <span>Team Setup</span>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <span>Timeline</span>
+                    </div>
+                </div>
+
+                <div class="wizard-content">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Project Setup Progress</h3>
+                            <div class="checklist">
+                                <div class="checklist-item completed">
+                                    <input type="checkbox" checked disabled>
+                                    <label>✓ Define project scope and objectives</label>
+                                </div>
+                                <div class="checklist-item completed">
+                                    <input type="checkbox" checked disabled>
+                                    <label>✓ Select SAP Activate methodology</label>
+                                </div>
+                                <div class="checklist-item active">
+                                    <input type="checkbox">
+                                    <label>Assign core team roles</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox">
+                                    <label>Schedule kickoff meeting</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox">
+                                    <label>System provisioning</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-roles-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Project Manager</h4>
+                                <div class="role-assignment">
+                                    <div class="assigned-user">
+                                        <div class="user-avatar small">SJ</div>
+                                        <span>Sarah Johnson</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Business Analyst</h4>
+                                <div class="role-assignment">
+                                    <div class="assigned-user">
+                                        <div class="user-avatar small">MC</div>
+                                        <span>Michael Chen</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Technical Lead</h4>
+                                <div class="role-assignment">
+                                    <button class="btn btn--outline">Assign User</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Change Manager</h4>
+                                <div class="role-assignment">
+                                    <button class="btn btn--outline">Assign User</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Implementation View -->
+        <div id="implementation-view" class="phase-view">
+            <div class="phase-header">
+                <h2>Implementation Phase</h2>
+                <div class="phase-tabs">
+                    <button class="tab-btn active" data-tab="requirements">Requirements</button>
+                    <button class="tab-btn" data-tab="kanban">Task Board</button>
+                    <button class="tab-btn" data-tab="testing">Testing</button>
+                </div>
+            </div>
+
+            <!-- Requirements Tab -->
+            <div id="requirements-tab" class="tab-content active">
+                <div class="content-header">
+                    <h3>Requirements Management</h3>
+                    <div class="content-actions">
+                        <button class="btn btn--primary">Add Requirement</button>
+                        <button class="btn btn--outline">Import from Excel</button>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <select class="form-control filter-select">
+                        <option value="">All Workstreams</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Procurement">Procurement</option>
+                        <option value="Sales">Sales</option>
+                    </select>
+                    <select class="form-control filter-select">
+                        <option value="">All Status</option>
+                        <option value="draft">Draft</option>
+                        <option value="approved">Approved</option>
+                        <option value="in_progress">In Progress</option>
+                    </select>
+                </div>
+
+                <div class="requirements-list">
+                    <div class="card requirement-item" data-requirement="REQ-001">
+                        <div class="card__body">
+                            <div class="requirement-header">
+                                <div class="requirement-info">
+                                    <h4>REQ-001: Custom Invoice Processing Workflow</h4>
+                                    <p>Implement custom approval workflow for invoices exceeding $10,000</p>
+                                </div>
+                                <div class="requirement-meta">
+                                    <span class="status status--success">Approved</span>
+                                    <span class="priority high">High</span>
+                                    <span class="workstream">Finance</span>
+                                </div>
+                            </div>
+                            <div class="requirement-actions">
+                                <button class="btn btn--sm btn--outline">View Details</button>
+                                <button class="btn btn--sm btn--primary">Generate User Stories</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card requirement-item" data-requirement="REQ-002">
+                        <div class="card__body">
+                            <div class="requirement-header">
+                                <div class="requirement-info">
+                                    <h4>REQ-002: Vendor Master Data Integration</h4>
+                                    <p>Real-time synchronization of vendor data with external systems</p>
+                                </div>
+                                <div class="requirement-meta">
+                                    <span class="status status--warning">In Progress</span>
+                                    <span class="priority medium">Medium</span>
+                                    <span class="workstream">Procurement</span>
+                                </div>
+                            </div>
+                            <div class="requirement-actions">
+                                <button class="btn btn--sm btn--outline">View Details</button>
+                                <button class="btn btn--sm btn--secondary">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kanban Tab -->
+            <div id="kanban-tab" class="tab-content">
+                <div class="content-header">
+                    <h3>Task Board</h3>
+                    <div class="content-actions">
+                        <button class="btn btn--primary">Add Task</button>
+                        <button class="view-toggle active" data-view="kanban">Kanban</button>
+                        <button class="view-toggle" data-view="gantt">Gantt</button>
+                    </div>
+                </div>
+
+                <div class="kanban-board">
+                    <div class="kanban-column">
+                        <h4>To Do <span class="task-count">2</span></h4>
+                        <div class="task-list" data-status="todo">
+                            <div class="task-card" draggable="true" data-task="TASK-002">
+                                <div class="task-header">
+                                    <span class="task-id">TASK-002</span>
+                                    <span class="priority medium">Medium</span>
+                                </div>
+                                <h5>Design Vendor Interface API</h5>
+                                <p>Create RESTful API for vendor data synchronization</p>
+                                <div class="task-meta">
+                                    <span class="assignee">
+                                        <div class="user-avatar mini">ER</div>
+                                        Emma Rodriguez
+                                    </span>
+                                    <span class="story-points">8 SP</span>
+                                </div>
+                                <div class="task-footer">
+                                    <span class="workstream">Procurement</span>
+                                    <span class="due-date">Aug 20</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <h4>In Progress <span class="task-count">1</span></h4>
+                        <div class="task-list" data-status="in_progress">
+                            <div class="task-card" draggable="true" data-task="TASK-001">
+                                <div class="task-header">
+                                    <span class="task-id">TASK-001</span>
+                                    <span class="priority high">High</span>
+                                </div>
+                                <h5>Configure Invoice Approval Matrix</h5>
+                                <p>Set up approval levels based on amount thresholds</p>
+                                <div class="task-meta">
+                                    <span class="assignee">
+                                        <div class="user-avatar mini">DW</div>
+                                        David Wilson
+                                    </span>
+                                    <span class="story-points">5 SP</span>
+                                </div>
+                                <div class="task-footer">
+                                    <span class="workstream">Finance</span>
+                                    <span class="due-date">Aug 15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <h4>Blocked <span class="task-count">0</span></h4>
+                        <div class="task-list" data-status="blocked"></div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <h4>Done <span class="task-count">3</span></h4>
+                        <div class="task-list" data-status="done"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testing Tab -->
+            <div id="testing-tab" class="tab-content">
+                <div class="content-header">
+                    <h3>Testing Suite</h3>
+                    <div class="content-actions">
+                        <button class="btn btn--primary">Create Test Case</button>
+                        <button class="btn btn--outline">Generate from Requirements</button>
+                    </div>
+                </div>
+
+                <div class="test-summary">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="test-stats">
+                                <div class="stat passed">
+                                    <span class="stat-number">156</span>
+                                    <span class="stat-label">Passed</span>
+                                </div>
+                                <div class="stat failed">
+                                    <span class="stat-number">12</span>
+                                    <span class="stat-label">Failed</span>
+                                </div>
+                                <div class="stat blocked">
+                                    <span class="stat-number">8</span>
+                                    <span class="stat-label">Blocked</span>
+                                </div>
+                                <div class="stat pending">
+                                    <span class="stat-number">24</span>
+                                    <span class="stat-label">Not Run</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="test-cases">
+                    <div class="card test-case-item">
+                        <div class="card__body">
+                            <div class="test-case-header">
+                                <div class="test-case-info">
+                                    <h4>TC-001: Invoice Approval Flow - Standard</h4>
+                                    <p>Test standard invoice approval for amounts under $10,000</p>
+                                </div>
+                                <div class="test-case-meta">
+                                    <span class="status status--success">Passed</span>
+                                    <span class="tester">Anna Thompson</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card test-case-item">
+                        <div class="card__body">
+                            <div class="test-case-header">
+                                <div class="test-case-info">
+                                    <h4>TC-002: Invoice Approval Flow - High Value</h4>
+                                    <p>Test multi-level approval for invoices over $10,000</p>
+                                </div>
+                                <div class="test-case-meta">
+                                    <span class="status status--error">Failed</span>
+                                    <span class="tester">Anna Thompson</span>
+                                </div>
+                            </div>
+                            <div class="test-case-actions">
+                                <button class="btn btn--sm btn--outline">View Details</button>
+                                <button class="btn btn--sm btn--error">Log Defect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operations View -->
+        <div id="operations-view" class="phase-view">
+            <div class="phase-header">
+                <h2>Operations Center</h2>
+                <p>System monitoring, health checks, and incident management</p>
+            </div>
+
+            <div class="operations-dashboard">
+                <div class="health-cards">
+                    <div class="card health-card excellent">
+                        <div class="card__body">
+                            <div class="health-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                </svg>
+                            </div>
+                            <div class="health-content">
+                                <h3>System Availability</h3>
+                                <div class="health-value">99.8%</div>
+                                <div class="health-trend">↑ 0.2% from yesterday</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card health-card good">
+                        <div class="card__body">
+                            <div class="health-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12,6 12,12 16,14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="health-content">
+                                <h3>Response Time</h3>
+                                <div class="health-value">1.2s</div>
+                                <div class="health-trend">↓ 0.3s improvement</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card health-card warning">
+                        <div class="card__body">
+                            <div class="health-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                            <div class="health-content">
+                                <h3>Throughput</h3>
+                                <div class="health-value">2,500</div>
+                                <div class="health-trend">transactions/hour</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card health-card info">
+                        <div class="card__body">
+                            <div class="health-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <div class="health-content">
+                                <h3>Active Users</h3>
+                                <div class="health-value">145</div>
+                                <div class="health-trend">current sessions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alerts-section">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Active Alerts</h3>
+                            <button class="btn btn--sm btn--outline">View All</button>
+                        </div>
+                        <div class="card__body">
+                            <div class="alert-item warning">
+                                <div class="alert-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                </div>
+                                <div class="alert-content">
+                                    <h4>High Memory Usage - App Server</h4>
+                                    <p>Memory usage at 85% threshold on S4H-PRD-001</p>
+                                    <div class="alert-meta">
+                                        <span class="alert-time">2 hours ago</span>
+                                        <span class="alert-status acknowledged">Acknowledged</span>
+                                    </div>
+                                </div>
+                                <div class="alert-actions">
+                                    <button class="btn btn--sm btn--outline">Details</button>
+                                </div>
+                            </div>
+
+                            <div class="alert-item critical">
+                                <div class="alert-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                                    </svg>
+                                </div>
+                                <div class="alert-content">
+                                    <h4>Failed IDoc Processing</h4>
+                                    <p>Multiple IDocs failed in vendor interface PI-PRD-001</p>
+                                    <div class="alert-meta">
+                                        <span class="alert-time">30 minutes ago</span>
+                                        <span class="alert-status new">New</span>
+                                    </div>
+                                </div>
+                                <div class="alert-actions">
+                                    <button class="btn btn--sm btn--primary">Acknowledge</button>
+                                    <button class="btn btn--sm btn--outline">Create Incident</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help & Learning View -->
+        <div id="help-view" class="phase-view">
+            <div class="phase-header">
+                <h2>Help & Learning Center</h2>
+                <p>Guided tutorials, documentation, and SAP Activate best practices</p>
+            </div>
+
+            <div class="help-content">
+                <div class="help-categories">
+                    <div class="card help-category">
+                        <div class="card__body">
+                            <div class="help-icon">📚</div>
+                            <h3>Documentation</h3>
+                            <p>Comprehensive guides for each ALM phase</p>
+                            <button class="btn btn--outline">Browse Docs</button>
+                        </div>
+                    </div>
+
+                    <div class="card help-category">
+                        <div class="card__body">
+                            <div class="help-icon">🎯</div>
+                            <h3>Guided Tours</h3>
+                            <p>Interactive walkthroughs of platform features</p>
+                            <button class="btn btn--outline">Start Tour</button>
+                        </div>
+                    </div>
+
+                    <div class="card help-category">
+                        <div class="card__body">
+                            <div class="help-icon">🎓</div>
+                            <h3>Best Practices</h3>
+                            <p>SAP Activate methodology and templates</p>
+                            <button class="btn btn--outline">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="card help-category">
+                        <div class="card__body">
+                            <div class="help-icon">🤖</div>
+                            <h3>AI Assistant</h3>
+                            <p>Get instant answers and guidance</p>
+                            <button class="btn btn--primary" onclick="openAIAssistant()">Ask AI</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Assistant Chat -->
+    <div id="ai-assistant" class="ai-assistant">
+        <div class="ai-header">
+            <div class="ai-title">
+                <div class="ai-avatar">🤖</div>
+                <span>SAP ALM AI Assistant</span>
+            </div>
+            <button class="ai-close" onclick="closeAIAssistant()">×</button>
+        </div>
+        <div class="ai-chat">
+            <div class="ai-messages" id="ai-messages">
+                <div class="ai-message assistant">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>Hello! I'm your SAP ALM AI Assistant. I can help you with:</p>
+                        <ul>
+                            <li>Project planning and setup guidance</li>
+                            <li>Requirements and user story generation</li>
+                            <li>Test case creation</li>
+                            <li>System monitoring insights</li>
+                            <li>Best practice recommendations</li>
+                        </ul>
+                        <p>What would you like assistance with today?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="ai-input">
+            <input type="text" id="ai-input-field" placeholder="Ask me anything about SAP ALM..." class="form-control">
+            <button id="ai-send-btn" class="btn btn--primary">Send</button>
+        </div>
+    </div>
+
+    <!-- AI Assistant Trigger Button -->
+    <button class="ai-trigger" onclick="toggleAIAssistant()" aria-label="Open AI Assistant">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+</html>
